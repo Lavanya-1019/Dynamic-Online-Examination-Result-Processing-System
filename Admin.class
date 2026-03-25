@@ -1,0 +1,37 @@
+package com.exam.onlineexam.service;
+
+import com.exam.onlineexam.model.Student;
+import com.exam.onlineexam.repository.StudentRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StudentService {
+
+    @Autowired
+    private StudentRepo studentRepo;
+
+    public Student register(Student student) {
+        return studentRepo.save(student);
+    }
+
+    public Student login(String username, String password) {
+        return studentRepo.findByUsernameAndPassword(username, password);
+    }
+
+    public Student getStudentByUsername(String username) {
+        return studentRepo.findByUsername(username);
+    }
+
+    public Student getStudentById(Integer id) {
+        return studentRepo.findById(id).orElse(null);
+    }
+
+    public boolean isUsernameExists(String username) {
+        return studentRepo.findByUsername(username) != null;
+    }
+
+    public boolean isEmailExists(String email) {
+        return studentRepo.findByEmail(email) != null;
+    }
+}

@@ -1,0 +1,9 @@
+package com.exam.onlineexam.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.exam.onlineexam.model.Question;
+import java.util.List;
+
+public interface QuestionRepo extends JpaRepository<Question, Integer> {
+    List<Question> findBySubjectId(Integer subjectId);
+}

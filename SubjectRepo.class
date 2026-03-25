@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title" th:text="${subject.name}"></h1>
+            <div class="navbar-right">
+                <div class="timer" id="timer">
+                    <span id="timeDisplay">15:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="exam-container">
+        <div class="exam-sidebar">
+            <div class="progress-info">
+                <h4>Progress</h4>
+                <p th:text="'Question ' + ${questionNumber} + ' of ' + ${totalQuestions}"></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exam-content">
+            <div class="question-container">
+                <div class="question-header">
+                    <h3 class="question-number" th:text="'Question ' + ${questionNumber}"></h3>
+                </div>
+
+                <form id="examForm" method="POST" class="form">
+                    <div class="question-text" th:text="${question.questionText}"></div>
+
+                    <div class="options-container">
+                        <label class="option">
+                            <input type="radio" name="answer" value="A" required>
+                            <span class="option-text" th:text="${question.optionA}"></span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="B" required>
+                            <span class="option-text" th:text="${question.optionB}"></span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="C" required>
+                            <span class="option-text" th:text="${question.optionC}"></span>
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="D" required>
+                            <span class="option-text" th:text="${question.optionD}"></span>
+                        </label>
+                    </div>
+
+                    <div class="button-container">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" th:disabled="${questionNumber == 1}" onclick="submitForm('/previous-question')">
+                            ← Previous
+                        </button>
+
+                        <button type="button" class="btn btn-primary" id="nextBtn" th:if="${questionNumber < totalQuestions}" onclick="submitForm('/next-question')">
+                            Next →
+                        </button>
+
+                        <button type="button" class="btn btn-success" id="submitBtn" th:if="${questionNumber == totalQuestions}" onclick="submitExam()">
+                            Submit Exam
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 15 * 60;
+        let timerInterval;
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timeDisplay').textContent = 
+                String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitForm('/submit-exam');
+            }
+            timeLeft--;
+        }
+
+        timerInterval = setInterval(updateTimer, 1000);
+
+        const questionNumber = [[${questionNumber}]];
+        const totalQuestions = [[${totalQuestions}]];
+        const progress = (questionNumber / totalQuestions) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+
+        function submitForm(action) {
+            const form = document.getElementById('examForm');
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+            
+            if (!selectedAnswer) {
+                alert('Please select an answer before proceeding!');
+                return;
+            }
+
+            form.action = action;
+            form.submit();
+        }
+
+        function submitExam() {
+            if (!confirm('Are you sure you want to submit? You cannot change your answers after submission.')) {
+                return;
+            }
+            submitForm('/submit-exam');
+        }
+    </script>
+</body>
+</html>
+
+        // Update progress bar
+        const questionNumber = [[${questionNumber}]];
+        const totalQuestions = [[${totalQuestions}]];
+        const progress = (questionNumber / totalQuestions) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+
+        // Form submission handling
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            const action = e.submitter.value;
+            
+            if (action === 'previous') {
+                this.action = '/previous-question';
+            } else if (action === 'next') {
+                this.action = '/next-question';
+            } else if (action === 'submit') {
+                this.action = '/submit-exam';
+                if (!confirm('Are you sure you want to submit? You cannot change your answers after submission.')) {
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

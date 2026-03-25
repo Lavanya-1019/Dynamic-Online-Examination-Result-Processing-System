@@ -1,0 +1,38 @@
+package com.exam.onlineexam.service;
+
+import com.exam.onlineexam.model.Question;
+import com.exam.onlineexam.repository.QuestionRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class QuestionService {
+
+    @Autowired
+    private QuestionRepo questionRepo;
+
+    public Question addQuestion(Question question) {
+        return questionRepo.save(question);
+    }
+
+    public List<Question> getQuestionsBySubjectId(Integer subjectId) {
+        return questionRepo.findBySubjectId(subjectId);
+    }
+
+    public Question getQuestionById(Integer id) {
+        return questionRepo.findById(id).orElse(null);
+    }
+
+    public void deleteQuestion(Integer id) {
+        questionRepo.deleteById(id);
+    }
+
+    public List<Question> getAllQuestions() {
+        return questionRepo.findAll();
+    }
+
+    public int getTotalQuestionsBySubject(Integer subjectId) {
+        return getQuestionsBySubjectId(subjectId).size();
+    }
+}

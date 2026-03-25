@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title">Online Examination System</h1>
+            <div class="navbar-right">
+                <span class="user-info">Welcome, <strong th:text="${student.name}"></strong></span>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>Select a Subject to Start Exam</h2>
+            <p>Click on any subject below to begin the examination</p>
+        </div>
+
+        <div class="subjects-grid">
+            <div th:each="subject : ${subjects}" class="subject-card">
+                <div class="subject-icon">📚</div>
+                <h3 th:text="${subject.name}"></h3>
+                <p th:text="'Total Questions: ' + ${subject.totalQuestions}"></p>
+                <a th:href="@{'/exam/' + ${subject.id}}" class="btn btn-start">Start Exam</a>
+            </div>
+        </div>
+
+        <div class="instructions-section">
+            <h3>📋 Exam Instructions:</h3>
+            <ul>
+                <li>You have 15 minutes to complete the exam</li>
+                <li>Each question carries 1 mark</li>
+                <li>You can navigate between questions using Previous and Next buttons</li>
+                <li>Once you submit, you cannot change your answers</li>
+                <li>Your result will be displayed immediately after submission</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Online Examination System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

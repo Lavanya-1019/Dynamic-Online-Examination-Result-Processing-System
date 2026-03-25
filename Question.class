@@ -1,0 +1,34 @@
+package com.exam.onlineexam.service;
+
+import com.exam.onlineexam.model.Subject;
+import com.exam.onlineexam.repository.SubjectRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class SubjectService {
+
+    @Autowired
+    private SubjectRepo subjectRepo;
+
+    public List<Subject> getAllSubjects() {
+        return subjectRepo.findAll();
+    }
+
+    public Subject getSubjectById(Integer id) {
+        return subjectRepo.findById(id).orElse(null);
+    }
+
+    public Subject getSubjectByName(String name) {
+        return subjectRepo.findByName(name);
+    }
+
+    public Subject addSubject(Subject subject) {
+        return subjectRepo.save(subject);
+    }
+
+    public void deleteSubject(Integer id) {
+        subjectRepo.deleteById(id);
+    }
+}

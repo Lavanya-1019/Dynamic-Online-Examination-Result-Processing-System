@@ -1,0 +1,8 @@
+package com.exam.onlineexam.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.exam.onlineexam.model.Subject;
+
+public interface SubjectRepo extends JpaRepository<Subject, Integer> {
+    Subject findByName(String name);
+}

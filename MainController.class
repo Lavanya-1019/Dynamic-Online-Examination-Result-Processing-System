@@ -1,0 +1,38 @@
+package com.exam.onlineexam.service;
+
+import com.exam.onlineexam.model.Result;
+import com.exam.onlineexam.repository.ResultRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class ResultService {
+
+    @Autowired
+    private ResultRepo resultRepo;
+
+    public Result saveResult(Result result) {
+        return resultRepo.save(result);
+    }
+
+    public List<Result> getResultsByStudentId(Integer studentId) {
+        return resultRepo.findByStudentId(studentId);
+    }
+
+    public List<Result> getResultsBySubjectId(Integer subjectId) {
+        return resultRepo.findBySubjectId(subjectId);
+    }
+
+    public List<Result> getResultsByStudentAndSubject(Integer studentId, Integer subjectId) {
+        return resultRepo.findByStudentIdAndSubjectId(studentId, subjectId);
+    }
+
+    public Result getResultById(Integer id) {
+        return resultRepo.findById(id).orElse(null);
+    }
+
+    public List<Result> getAllResults() {
+        return resultRepo.findAll();
+    }
+}

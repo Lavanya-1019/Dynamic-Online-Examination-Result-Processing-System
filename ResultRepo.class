@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title">Online Examination System - Add Question</h1>
+            <div class="navbar-right">
+                <a href="/admin-dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Add New Question</h2>
+                <p>Create a new multiple choice question for the examination</p>
+            </div>
+
+            <div th:if="${success}" class="success-message">
+                <span>✓ [[${success}]]</span>
+            </div>
+
+            <div th:if="${error}" class="error-message">
+                <span>⚠ [[${error}]]</span>
+            </div>
+
+            <form method="POST" action="/add-question" class="form">
+                <div class="form-group">
+                    <label for="subjectId">Select Subject <span class="required">*</span></label>
+                    <select id="subjectId" name="subjectId" required>
+                        <option value="">-- Choose a subject --</option>
+                        <option th:each="subject : ${subjects}" th:value="${subject.id}" th:text="${subject.name}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionText">Question <span class="required">*</span></label>
+                    <textarea id="questionText" name="questionText" rows="4" placeholder="Enter the question text" required></textarea>
+                </div>
+
+                <div class="options-section">
+                    <h4>Answer Options</h4>
+                    
+                    <div class="form-group">
+                        <label for="optionA">Option A <span class="required">*</span></label>
+                        <input type="text" id="optionA" name="optionA" placeholder="Enter option A" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="optionB">Option B <span class="required">*</span></label>
+                        <input type="text" id="optionB" name="optionB" placeholder="Enter option B" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="optionC">Option C <span class="required">*</span></label>
+                        <input type="text" id="optionC" name="optionC" placeholder="Enter option C" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="optionD">Option D <span class="required">*</span></label>
+                        <input type="text" id="optionD" name="optionD" placeholder="Enter option D" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correctAnswer">Correct Answer <span class="required">*</span></label>
+                    <select id="correctAnswer" name="correctAnswer" required>
+                        <option value="">-- Select correct answer --</option>
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Add Question</button>
+                    <a href="/admin-dashboard" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <h3>📝 Tips for Creating Questions:</h3>
+            <ul>
+                <li>Make questions clear and concise</li>
+                <li>Ensure all options are plausible</li>
+                <li>Avoid negative questions when possible</li>
+                <li>Keep options roughly equal in length</li>
+                <li>Review grammar and spelling before submitting</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Online Examination System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

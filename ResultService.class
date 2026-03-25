@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title">Online Examination System</h1>
+            <div class="navbar-right">
+                <span class="user-info">Welcome, <strong th:text="${student.name}"></strong></span>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="result-container">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2>🎉 Exam Completed!</h2>
+                    <p th:text="'Subject: ' + ${subject.name}"></p>
+                </div>
+
+                <div class="result-score">
+                    <div class="score-circle">
+                        <div class="score-text">
+                            <span class="percentage" th:text="${#numbers.formatDecimal(percentage, 1, 2)}"></span>
+                            <span class="percentage-sign">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Marks Obtained:</span>
+                        <span class="detail-value" th:text="${marks} + ' / ' + ${total}"></span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Percentage:</span>
+                        <span class="detail-value" th:text="${#numbers.formatDecimal(percentage, 1, 2)} + '%'"></span>
+                    </div>
+                </div>
+
+                <div class="result-message">
+                    <div th:if="${percentage >= 75}" class="message success">
+                        <h4>🏆 Excellent Performance!</h4>
+                        <p>You have performed very well in this exam.</p>
+                    </div>
+                    <div th:if="${percentage >= 50 && percentage < 75}" class="message info">
+                        <h4>👍 Good Performance!</h4>
+                        <p>You have done well. Keep practicing to improve further.</p>
+                    </div>
+                    <div th:if="${percentage < 50}" class="message warning">
+                        <h4>⚠️ Need Improvement</h4>
+                        <p>Please review the concepts and try again.</p>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="/student-dashboard" class="btn btn-primary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h3>📚 Tips for Better Performance:</h3>
+            <ul>
+                <li>Read each question carefully before answering</li>
+                <li>Don't rush through the exam - use your time wisely</li>
+                <li>Review all concepts before attempting an exam</li>
+                <li>Practice previous exams to improve your speed and accuracy</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Online Examination System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+package com.exam.onlineexam.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.exam.onlineexam.model.Result;
+import java.util.List;
+
+public interface ResultRepo extends JpaRepository<Result, Integer> {
+    List<Result> findByStudentId(Integer studentId);
+    List<Result> findBySubjectId(Integer subjectId);
+    List<Result> findByStudentIdAndSubjectId(Integer studentId, Integer subjectId);
+}

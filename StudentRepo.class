@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title">Online Examination System - Admin Panel</h1>
+            <div class="navbar-right">
+                <span class="user-info">Admin: <strong th:text="${admin.name}"></strong></span>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+            <p>Manage questions and view student results</p>
+        </div>
+
+        <div class="admin-actions">
+            <div class="action-card">
+                <div class="action-icon">➕</div>
+                <h3>Add Question</h3>
+                <p>Add new questions to the examination database</p>
+                <a href="/add-question" class="btn btn-primary">Add Question</a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">📊</div>
+                <h3>View Results</h3>
+                <p>View and analyze student examination results</p>
+                <a href="/view-results" class="btn btn-primary">View Results</a>
+            </div>
+        </div>
+
+        <div class="statistics-section">
+            <h3>📈 Subjects Overview</h3>
+            <div class="subject-list">
+                <div th:each="subject : ${subjects}" class="subject-item">
+                    <span class="subject-name" th:text="${subject.name}"></span>
+                    <span class="subject-count" th:text="'Questions: ' + ${subject.totalQuestions}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Online Examination System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Results - Online Examination System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="navbar-title">Online Examination System - Results</h1>
+            <div class="navbar-right">
+                <a href="/admin-dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="results-header">
+            <h2>Student Examination Results</h2>
+            <p>View detailed examination results by subject</p>
+        </div>
+
+        <div class="filter-section">
+            <h3>Filter by Subject:</h3>
+            <div class="subject-filters">
+                <a href="/view-results" class="filter-btn btn-active">All Results</a>
+                <a th:each="subject : ${subjects}" 
+                   th:href="@{'/view-results/' + ${subject.id}}"
+                   class="filter-btn" 
+                   th:text="${subject.name}"></a>
+            </div>
+        </div>
+
+        <div class="results-table-container">
+            <table class="results-table" th:if="${not #lists.isEmpty(results)}">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                        <th>Attempted On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="result : ${results}">
+                        <td th:text="${studentNames.get(result.studentId)}"></td>
+                        <td th:text="${subjectNames.get(result.subjectId)}"></td>
+                        <td th:text="${result.marksObtained}"></td>
+                        <td th:text="${result.totalMarks}"></td>
+                        <td th:text="${#numbers.formatDecimal(result.percentage, 1, 2)} + '%'"></td>
+                        <td>
+                            <span th:if="${result.percentage >= 50}" class="badge badge-pass">Pass</span>
+                            <span th:if="${result.percentage < 50}" class="badge badge-fail">Fail</span>
+                        </td>
+                        <td th:if="${result.attemptedAt != null}" th:text="${#temporals.format(result.attemptedAt, 'dd-MM-yyyy HH:mm')}"></td>
+                        <td th:if="${result.attemptedAt == null}">-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(results)}" class="no-results">
+                <p>No results found.</p>
+            </div>
+        </div>
+
+        <div class="analytics-section" th:if="${not #lists.isEmpty(results)}">
+            <h3>📊 Analytics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Attempts:</span>
+                    <span class="stat-value" th:text="${results.size()}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Online Examination System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
